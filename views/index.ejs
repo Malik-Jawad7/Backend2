@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniShop — Demo E‑commerce (HTML/CSS/JS)</title>
+  <link rel="stylesheet" href="./stylesheets/index.css" />
+  <meta name="description" content="Single-file demo e-commerce site with product grid, cart, search, and simple checkout." />
+  
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div>
+          <h1>MiniShop</h1>
+          <div style="color:var(--muted);font-size:13px">Demo e-commerce — HTML / CSS / Vanilla JS</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search" role="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+          <input id="searchInput" placeholder="Search products..." aria-label="Search products" />
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="sortSelect" title="Sort products" style="background:transparent;border:0;color:var(--muted);">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="alpha">Name: A → Z</option>
+          </select>
+          <button class="btn" id="viewCartBtn" aria-haspopup="dialog" aria-controls="cartPanel">Cart (<span id="cartCount">0</span>)</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="products">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="margin:0">Products</h2>
+          <div style="color:var(--muted);font-size:13px">Showing <span id="visibleCount">0</span> products</div>
+        </div>
+        <div class="grid" id="productGrid" aria-live="polite"></div>
+      </section>
+
+      <aside class="cart" id="cartPanel" role="region" aria-label="Shopping cart">
+        <h2>Cart</h2>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="total-row">
+          <div>Subtotal</div>
+          <div id="subtotal">$0.00</div>
+        </div>
+        <div style="color:var(--muted);font-size:13px">Taxes and shipping calculated at checkout.</div>
+        <div class="checkout">
+          <button class="btn" id="checkoutBtn">Checkout</button>
+          <button class="btn secondary" id="clearBtn">Clear</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built as a single-file demo • Try adding/removing products, modify product data in the script.
+    </footer>
+  </div>
+
+  <!-- product detail modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div>
+        <div id="modalImage" style="height:360px;border-radius:10px;background-size:cover;background-position:center"></div>
+        <h3 id="modalTitle" style="margin-top:12px">Product title</h3>
+        <p id="modalDesc" style="color:var(--muted)"></p>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:22px;font-weight:800" id="modalPrice">$0.00</div>
+          <div class="tag" id="modalTag">Tag</div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="modalQty" style="display:block;margin-bottom:6px;color:var(--muted)">Quantity</label>
+          <input id="modalQty" type="number" min="1" value="1" style="width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <button class="btn" id="addModalBtn">Add to cart</button>
+          <button class="btn secondary" id="closeModalBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <script src="./javascript/index.js"></script>
+
+</body>
+</html>
